@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Educator Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4d7a;
+            --secondary: #e8a537;
+            --accent: #2a9d8f;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --grid: rgba(26, 77, 122, 0.08);
+            --text: #2d3436;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Blueprint Grid Background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 249, 250, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1rem 2.5rem;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .visual-card {
+            background: white;
+            padding: 3rem;
+            border: 3px solid var(--primary);
+            box-shadow: 15px 15px 0 var(--secondary);
+            position: relative;
+        }
+
+        .visual-card::before {
+            content: '{ }';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            color: var(--grid);
+            font-weight: 700;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: var(--secondary);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-top: 1.5rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .about-text h3 {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .expertise-item {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .expertise-item:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 10px 0 var(--primary);
+        }
+
+        .expertise-item h4 {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .expertise-item p {
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .course-card {
+            background: white;
+            border: 3px solid var(--primary);
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.4s ease;
+            z-index: 0;
+        }
+
+        .course-card:hover::before {
+            width: 100%;
+        }
+
+        .course-card:hover {
+            border-color: var(--secondary);
+        }
+
+        .course-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            transition: color 0.4s ease;
+        }
+
+        .course-card:hover .course-number {
+            color: var(--light);
+        }
+
+        .course-card h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            transition: color 0.4s ease;
+        }
+
+        .course-card:hover h3 {
+            color: white;
+        }
+
+        .course-card p {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            transition: color 0.4s ease;
+        }
+
+        .course-card:hover p {
+            color: var(--light);
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .course-meta span {
+            color: var(--accent);
+            transition: color 0.4s ease;
+        }
+
+        .course-card:hover .course-meta span {
+            color: var(--secondary);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: white;
+            padding: 3rem;
+            border-top: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .project-item:nth-child(even) {
+            grid-template-columns: 1fr 1.3fr;
+            border-top-color: var(--accent);
+        }
+
+        .project-item:nth-child(even) .project-content {
+            order: 2;
+        }
+
+        .project-item:nth-child(even) .project-image {
+            order: 1;
+        }
+
+        .project-content h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-type {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            background: var(--light);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .project-image {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            border: 3px solid var(--dark);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info p {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--primary);
+            padding: 1rem;
+            background: white;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateX(10px);
+            border-left-color: var(--secondary);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border: 3px solid var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            font-family: 'JetBrains Mono', monospace;
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--grid);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background: var(--light);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item,
+            .project-item:nth-child(even) {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item:nth-child(even) .project-content,
+            .project-item:nth-child(even) .project-image {
+                order: 0;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInScroll 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInScroll {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-background"></div>
+
+    <nav>
+        <div class="container">
+            <div class="logo">ENG_EDU</div>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#courses">COURSES</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Engineering Educator</h1>
+                <div class="subtitle">Inspiring the Next Generation of Engineers</div>
+                <p>Passionate about transforming complex engineering concepts into accessible learning experiences. Combining industry expertise with innovative teaching methodologies to empower students.</p>
+                <div class="cta-buttons">
+                    <a href="#courses" class="btn btn-primary">VIEW COURSES</a>
+                    <a href="#contact" class="btn btn-secondary">GET IN TOUCH</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Years Teaching</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5K+</div>
+                            <div class="stat-label">Students Taught</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">25+</div>
+                            <div class="stat-label">Courses Created</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Building bridges between theory and practice</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>As an engineering educator, I believe that great teaching goes beyond textbooks and lectures. My approach combines hands-on learning, real-world applications, and collaborative problem-solving to create an engaging educational environment.</p>
+                
+                <p>With over a decade of experience in both industry and academia, I bring practical insights to every lesson. My goal is to not just teach engineering principles, but to cultivate critical thinking, creativity, and a passion for innovation in my students.</p>
+                
+                <h3>Teaching Philosophy</h3>
+                <p>Education is most effective when it's interactive, relevant, and inspiring. I design courses that challenge students to think deeply while providing the support they need to succeed.</p>
+            </div>
+            <div class="expertise-grid">
+                <div class="expertise-item">
+                    <h4>Curriculum Design</h4>
+                    <p>Creating comprehensive learning paths that build foundational knowledge and advanced skills.</p>
+                </div>
+                <div class="expertise-item">
+                    <h4>Hands-On Labs</h4>
+                    <p>Developing practical experiments and projects that reinforce theoretical concepts.</p>
+                </div>
+                <div class="expertise-item">
+                    <h4>Student Mentoring</h4>
+                    <p>Providing personalized guidance to help students achieve their academic and career goals.</p>
+                </div>
+                <div class="expertise-item">
+                    <h4>Industry Integration</h4>
+                    <p>Connecting classroom learning with current industry practices and emerging technologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses">
+        <div class="section-header">
+            <h2 class="section-title">Courses</h2>
+            <p class="section-subtitle">Comprehensive engineering education programs</p>
+        </div>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-number">COURSE 101</div>
+                <h3>Fundamentals of Engineering</h3>
+                <p>Introduction to core engineering principles, problem-solving methodologies, and professional practices. Perfect for beginners starting their engineering journey.</p>
+                <div class="course-meta">
+                    <span>📚 12 Weeks</span>
+                    <span>⚡ Beginner</span>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-number">COURSE 201</div>
+                <h3>Advanced Circuit Design</h3>
+                <p>Deep dive into analog and digital circuit design, simulation tools, and PCB development. Includes hands-on projects and real-world applications.</p>
+                <div class="course-meta">
+                    <span>📚 16 Weeks</span>
+                    <span>⚡ Intermediate</span>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-number">COURSE 301</div>
+                <h3>Control Systems Engineering</h3>
+                <p>Comprehensive study of control theory, system modeling, and automation. Features lab work with modern control systems and robotics.</p>
+                <div class="course-meta">
+                    <span>📚 14 Weeks</span>
+                    <span>⚡ Advanced</span>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-number">COURSE 302</div>
+                <h3>Embedded Systems Development</h3>
+                <p>Learn to design and program embedded systems using microcontrollers, sensors, and actuators. Build IoT devices from scratch.</p>
+                <div class="course-meta">
+                    <span>📚 15 Weeks</span>
+                    <span>⚡ Advanced</span>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-number">COURSE 401</div>
+                <h3>Capstone Project</h3>
+                <p>Apply all learned concepts to design, develop, and present a comprehensive engineering project. Includes industry mentorship and evaluation.</p>
+                <div class="course-meta">
+                    <span>📚 20 Weeks</span>
+                    <span>⚡ Expert</span>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-number">WORKSHOP</div>
+                <h3>Professional Development</h3>
+                <p>Career preparation including resume building, interview skills, industry networking, and engineering ethics for the modern workplace.</p>
+                <div class="course-meta">
+                    <span>📚 8 Weeks</span>
+                    <span>⚡ All Levels</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Student success stories and collaborative research</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-item">
+                <div class="project-content">
+                    <div class="project-type">Student Project</div>
+                    <h3>Autonomous Robot Platform</h3>
+                    <p>A collaborative project where students designed and built an autonomous navigation robot using computer vision, sensor fusion, and machine learning algorithms. The robot successfully competed in regional competitions.</p>
+                    <div class="project-tags">
+                        <span class="tag">Robotics</span>
+                        <span class="tag">AI/ML</span>
+                        <span class="tag">Embedded Systems</span>
+                    </div>
+                </div>
+                <div class="project-image">🤖</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-content">
+                    <div class="project-type">Research Initiative</div>
+                    <h3>Smart Grid Optimization</h3>
+                    <p>Research project focused on developing intelligent algorithms for energy distribution and load balancing in smart grid systems. Published findings in IEEE conference proceedings.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power Systems</span>
+                        <span class="tag">Optimization</span>
+                        <span class="tag">Research</span>
+                    </div>
+                </div>
+                <div class="project-image">⚡</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-content">
+                    <div class="project-type">Innovation Lab</div>
+                    <h3>IoT Environmental Monitor</h3>
+                    <p>Developed a comprehensive environmental monitoring system using IoT sensors, cloud computing, and data analytics. Students learned full-stack development from hardware to web application.</p>
+                    <div class="project-tags">
+                        <span class="tag">IoT</span>
+                        <span class="tag">Cloud</span>
+                        <span class="tag">Data Science</span>
+                    </div>
+                </div>
+                <div class="project-image">🌍</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Let's discuss education, collaboration, or opportunities</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p>Whether you're a prospective student, fellow educator, or industry partner, I'd love to hear from you. Let's work together to advance engineering education.</p>
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <span class="contact-icon">📧</span>
+                        <span>educator@engineering.edu</span>
+                    </div>
+                    <div class="contact-method">
+                        <span class="contact-icon">📱</span>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                    <div class="contact-method">
+                        <span class="contact-icon">📍</span>
+                        <span>Engineering Department, University</span>
+                    </div>
+                    <div class="contact-method">
+                        <span class="contact-icon">🕐</span>
+                        <span>Office Hours: Mon-Fri, 9AM-5PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn">🔗</a>
+                <a href="#" aria-label="GitHub">💻</a>
+                <a href="#" aria-label="YouTube">📺</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+            </div>
+            <p>&copy; 2026 Engineering Educator Portfolio. Empowering the next generation of engineers.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
